@@ -1,0 +1,150 @@
+diff --git a/src/atom_kind_orbitals.F b/src/atom_kind_orbitals.F
+index ab72fd4..1fabade 100644
+--- a/src/atom_kind_orbitals.F
++++ b/src/atom_kind_orbitals.F
+@@ -263,7 +263,7 @@ CONTAINS
+       DO l = 0, lmat
+          k = 0
+          DO i = 1, 7
+-            IF (ncalc(l, i) > 0) THEN
++            IF (ncalc(l, i) > 0 .OR. edelta(l, i, 1) > 0.0_dp .OR. edelta(l, i, 2) > 0.0_dp) THEN
+                k = k + 1
+                IF (uks) THEN
+                   atom%state%occupation(l, k) = REAL(ncalc(l, i), dp) + &
+diff --git a/src/qs_kind_types.F b/src/qs_kind_types.F
+index f9b56a1..712a93d 100644
+--- a/src/qs_kind_types.F
++++ b/src/qs_kind_types.F
+@@ -3723,10 +3723,11 @@ CONTAINS
+          INTENT(OUT)                                     :: edelta
+       LOGICAL, INTENT(IN), OPTIONAL                      :: rks
+ 
+-      INTEGER                                            :: i, ii, is, l, ll, ne, nn, z
++      INTEGER                                            :: i, iempty, ifull, ii, imaj, is, l, &
++                                                            lempty, lfull, ll, ne, nn, z
+       INTEGER, DIMENSION(:), POINTER                     :: econf
+       INTEGER, DIMENSION(:, :), POINTER                  :: addel, laddel, naddel
+-      LOGICAL                                            :: bs_occupation, monovalent
++      LOGICAL :: all_valence_levels_filled_or_empty, bs_occupation, monovalent
+       REAL(KIND=dp)                                      :: dmag, magnetization
+       TYPE(gth_potential_type), POINTER                  :: gth_potential
+       TYPE(sgp_potential_type), POINTER                  :: sgp_potential
+@@ -3837,8 +3838,48 @@ CONTAINS
+             END IF
+          END DO
+          IF (ii == 0) THEN
+-            CALL cp_abort(__LOCATION__, &
+-                          "Magnetization value cannot be imposed for this atom type")
++            ! Atom whose valence levels are all filled or empty (e.g. Pd 4d10 5s0): move |m|/2 electrons of the
++            ! minority spin from the outermost filled level to the majority spin of the lowest empty level above it
++            all_valence_levels_filled_or_empty = .TRUE.
++            lfull = -1
++            DO l = 0, MIN(lmat, UBOUND(ptable(z)%e_conv, 1))
++               DO i = 1, SIZE(ncalc, 2)
++                  IF (ncalc(l, i) > 0 .AND. ncalc(l, i) < 2*(2*l + 1)) all_valence_levels_filled_or_empty = .FALSE.
++                  IF (ncalc(l, i) /= 2*(2*l + 1)) CYCLE
++                  IF (lfull < 0) THEN
++                     lfull = l
++                     ifull = i
++                  ELSE IF (i + l >= ifull + lfull) THEN
++                     lfull = l
++                     ifull = i
++                  END IF
++               END DO
++            END DO
++            lempty = -1
++            IF (all_valence_levels_filled_or_empty .AND. lfull >= 0) THEN
++               DO l = 0, MIN(lmat, UBOUND(ptable(z)%e_conv, 1))
++                  DO i = 1, 7
++                     IF (ncalc(l, i) /= 0 .OR. ncore(l, i) /= 0) CYCLE
++                     IF (i + l < ifull + lfull .OR. (i + l == ifull + lfull .AND. l <= lfull)) CYCLE
++                     IF (lempty < 0) THEN
++                        lempty = l
++                        iempty = i
++                     ELSE IF (i + 2*l < iempty + 2*lempty .OR. &
++                              (i + 2*l == iempty + 2*lempty .AND. i + l < iempty + lempty)) THEN
++                        lempty = l
++                        iempty = i
++                     END IF
++                  END DO
++               END DO
++            END IF
++            IF (lempty < 0 .OR. dmag > REAL(2*MIN(lfull, lempty) + 1, dp)) THEN
++               CALL cp_abort(__LOCATION__, &
++                             "Magnetization value cannot be imposed for this atom type")
++            END IF
++            imaj = 1
++            IF (magnetization < 0.0_dp) imaj = 2
++            edelta(lempty, iempty, imaj) = dmag
++            edelta(lfull, ifull, 3 - imaj) = -dmag
+          END IF
+       END IF
+ 
+diff --git a/tests/QS/regtest-bs/Pd2_start_moment.inp b/tests/QS/regtest-bs/Pd2_start_moment.inp
+new file mode 100644
+index 0000000..79e0f6c
+--- /dev/null
++++ b/tests/QS/regtest-bs/Pd2_start_moment.inp
+@@ -0,0 +1,51 @@
++# Start moment on Pd (4d10, all valence levels filled or empty): the atomic guess moves
++# electrons from the 4d level of the minority spin to the 5s level of the majority spin
++&GLOBAL
++  PRINT_LEVEL LOW
++  PROJECT Pd2_start_moment
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD Quickstep
++  &DFT
++    BASIS_SET_FILE_NAME BASIS_MOLOPT
++    MULTIPLICITY 3
++    POTENTIAL_FILE_NAME GTH_POTENTIALS
++    UKS
++    &MGRID
++      CUTOFF 200
++    &END MGRID
++    &SCF
++      EPS_SCF 1.0E-6
++      MAX_SCF 50
++      SCF_GUESS ATOMIC
++      &DIAGONALIZATION
++        ALGORITHM STANDARD
++      &END DIAGONALIZATION
++      &MIXING
++        ALPHA 0.2
++        BETA 0.5
++        METHOD BROYDEN_MIXING
++      &END MIXING
++    &END SCF
++    &XC
++      &XC_FUNCTIONAL PBE
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &SUBSYS
++    &CELL
++      ABC 7.0 7.0 7.0
++    &END CELL
++    &COORD
++      Pd 0.0 0.0 0.0
++      Pd 0.0 0.0 2.48
++    &END COORD
++    &KIND Pd
++      BASIS_SET DZVP-MOLOPT-SR-GTH-q18
++      MAGNETIZATION 1.0
++      POTENTIAL GTH-PBE-q18
++    &END KIND
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-bs/TEST_FILES.toml b/tests/QS/regtest-bs/TEST_FILES.toml
+index 54e5a1b..c7da2fd 100644
+--- a/tests/QS/regtest-bs/TEST_FILES.toml
++++ b/tests/QS/regtest-bs/TEST_FILES.toml
+@@ -21,4 +21,6 @@
+   {matcher = "S2_estimate", tol = 1.0e-6, ref = 2.037006}
+ ]
+ "o2.inp"                 = [{matcher = "E_total", tol = 8.0e-13, ref = -31.67135053890823}]
++# Start moment on an atom whose valence levels are all filled or empty (Pd 4d10)
++"Pd2_start_moment.inp"   = [{matcher = "E_total", tol = 1.0E-10, ref = -254.277385885595720}]
+ #EOF
