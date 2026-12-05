@@ -1,32 +1,24 @@
-# Start moment on Pd (4d10, all valence shells full or empty): the atomic guess moves
-# electrons from the 4d shell of the minority spin to the 5s shell of the majority spin
 &GLOBAL
-  PRINT_LEVEL LOW
-  PROJECT Pd2_start_moment
-  RUN_TYPE ENERGY
+  PROJECT run
+  PRINT_LEVEL MEDIUM
 &END GLOBAL
-
 &FORCE_EVAL
-  METHOD Quickstep
   &DFT
     BASIS_SET_FILE_NAME BASIS_MOLOPT
-    MULTIPLICITY 3
     POTENTIAL_FILE_NAME GTH_POTENTIALS
     UKS
+    MULTIPLICITY 1
     &MGRID
       CUTOFF 200
     &END MGRID
     &SCF
-      EPS_SCF 1.0E-6
-      MAX_SCF 50
       SCF_GUESS ATOMIC
+      MAX_SCF 1
+      EPS_SCF 1.0E-6
       &DIAGONALIZATION
-        ALGORITHM STANDARD
       &END DIAGONALIZATION
       &MIXING
         METHOD BROYDEN_MIXING
-        ALPHA 0.2
-        BETA 0.5
       &END MIXING
     &END SCF
     &XC
@@ -43,7 +35,7 @@
       Pd 0.0 0.0 2.48
     &END COORD
     &KIND Pd
-      BASIS_SET DZVP-MOLOPT-SR-GTH-q18
+      BASIS_SET SZV-MOLOPT-SR-GTH-q18
       POTENTIAL GTH-PBE-q18
       MAGNETIZATION 1.0
     &END KIND

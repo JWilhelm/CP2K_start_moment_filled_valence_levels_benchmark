@@ -31,10 +31,6 @@ for case in sorted(d for d in os.listdir(ROOT) if os.path.isdir(f"{ROOT}/{d}/wit
     rc = result(f"{ROOT}/{case}/with_change/run.out")
     rows.append(f"| {case} | {start_moments(f'{ROOT}/{case}/with_change/run.inp')} | {rm[0]} | {rm[1]} | {rm[2]} | "
                 f"{rc[0]} | {rc[1]} | {rc[2]} | {rc[3]} |")
-rm = result(f"{ROOT}/regtest/current_master/Pd2_start_moment.out")
-rc = result(f"{ROOT}/regtest/with_change/Pd2_start_moment.out")
-rows.append(f"| regtest Pd2_start_moment | {start_moments(f'{ROOT}/regtest/Pd2_start_moment.inp')} | {rm[0]} | {rm[1]} | "
-            f"{rm[2]} | {rc[0]} | {rc[1]} | {rc[2]} | (MULTIPLICITY 3) |")
 head = ("| case | start moments (MAGNETIZATION) | current master | SCF steps | energy [Ha] | with change | SCF steps | "
         "energy [Ha] | total moment (Mulliken) |\n|---|---|---|---|---|---|---|---|---|\n")
 open(f"{ROOT}/table.md", "w").write(head + "\n".join(rows) + "\n")

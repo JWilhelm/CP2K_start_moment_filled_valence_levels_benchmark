@@ -18,27 +18,27 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-05 18:26:09.276
- ***** ** ***  *** **   PROGRAM STARTED ON                             n2lcn0136
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-05 22:04:29.094
+ ***** ** ***  *** **   PROGRAM STARTED ON                             n2lcn0155
  **    ****   ******    PROGRAM STARTED BY                              eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                               3585306
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3209642
   **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
                                            54_Claude/cp2k_magnetic_scf/0324_clos
-                                           ed_shell_moment/FePd_Pd0/cs2
+                                           ed_shell_moment/FePd_Pd0/cs3
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
  CP2K| source code revision number:                                      4b1c2b1
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack openblas l
  CP2K|            ibwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-05 18:09:34
- CP2K| Program compiled on                                              n2cn0822
+ CP2K| Program compiled at                                   2026-12-05 21:59:59
+ CP2K| Program compiled on                                             n2lcn0161
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
  CP2K| Program compiled in    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
- CP2K|                        k_magnetic_scf/0000_build_closedshell/build_cs2
+ CP2K|                        k_magnetic_scf/0000_build_closedshell/build_cs3
  CP2K| Program executable     /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
- CP2K|                        k_magnetic_scf/0000_build_closedshell/runtime_cs2/
+ CP2K|                        k_magnetic_scf/0000_build_closedshell/runtime_cs3/
  CP2K|                        cp2k.psmp
  CP2K| Data directory path    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
  CP2K|                        k_magnetic_scf/0000_build_closedshell/source_close
@@ -73,13 +73,13 @@
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal           1056620496    1056620496    1056620496    1056620496
- MEMORY| MemFree            1022842056    1022842056    1022842056    1022842056
- MEMORY| Buffers                195976        195976        195976        195976
- MEMORY| Cached                9870404       9870404       9870404       9870404
- MEMORY| Slab                  3358012       3358012       3358012       3358012
- MEMORY| SReclaimable           945140        945140        945140        945140
- MEMORY| MemLikelyFree      1021823216    1021823216    1021823216    1021823216
+ MEMORY| MemTotal           1056620448    1056620448    1056620448    1056620448
+ MEMORY| MemFree            1017735976    1017615240    1017735976    1017635474
+ MEMORY| Buffers                 88364         88364         88364         88364
+ MEMORY| Cached               15675188      15675188      15675188      15675188
+ MEMORY| Slab                  3111900       3111900       3111900       3111900
+ MEMORY| SReclaimable           840552        840552        840552        840552
+ MEMORY| MemLikelyFree      1021981220    1021859948    1021981220    1021881281
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -1411,14 +1411,14 @@
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:               -421.78455399992811
-  Core Hamiltonian energy:                                    109.19604396915550
-  Hartree energy:                                              88.23472089795543
-  Exchange-correlation energy:                                -25.90063019375366
+  Core Hamiltonian energy:                                    109.19604396915626
+  Hartree energy:                                              88.23472089795527
+  Exchange-correlation energy:                                -25.90063019375373
   Electronic entropic energy:                                  -0.00134310594633
-  Fermi energy:                                                 0.51585844340038
+  Fermi energy:                                                 0.51585844340039
 
-  Total energy:                                              -250.25576243269555
-  Total energy (extrapolated to T->0):                       -250.25509087972239
+  Total energy:                                              -250.25576243269495
+  Total energy (extrapolated to T->0):                       -250.25509087972179
 
   Integrated spin density:                                          3.3722427769
   Integrated absolute spin density:                                 3.5940237662
@@ -1444,7 +1444,7 @@
   Total Charge                                                           -0.000
  !-----------------------------------------------------------------------------!
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -250.255762432695548
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -250.255762432694951
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -1488,9 +1488,9 @@
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                           1714     0.000     0.000     0.069     0.074
- 2d_local                           849     0.001     0.001     0.056     0.060
- 2d_l_bw_o_60_45_6                  312     0.024     0.040     0.024     0.040
+ library                           1714     0.000     0.000     0.068     0.072
+ 2d_local                           849     0.001     0.001     0.055     0.058
+ 2d_l_bw_o_60_45_6                  312     0.024     0.041     0.024     0.041
  1d_local                           849     0.001     0.001     0.011     0.012
  2d_l_fw_o_60_45_6                  243     0.007     0.012     0.007     0.012
  1d_l_bw_o_45_337                   312     0.003     0.005     0.003     0.005
@@ -1499,10 +1499,10 @@
  2d_l_bw_o_32_24_3                   48     0.002     0.002     0.002     0.002
  register_2d_l_fw_o_60_45_6           1     0.000     0.001     0.000     0.001
  register_1d_local                    8     0.000     0.000     0.001     0.001
- register_2d_l_bw_o_60_45_6           1     0.000     0.001     0.000     0.001
+ register_2d_l_bw_o_60_45_6           1     0.000     0.000     0.000     0.000
  2d_l_fw_o_32_24_3                   50     0.000     0.000     0.000     0.000
- 1d_l_bw_o_24_95                     48     0.000     0.000     0.000     0.000
  2d_l_bw_o_20_15_2                   48     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_24_95                     48     0.000     0.000     0.000     0.000
  register_2d_l_fw_o_32_24_3           1     0.000     0.000     0.000     0.000
  1d_l_fw_o_24_95                     50     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_24_95             1     0.000     0.000     0.000     0.000
@@ -1511,14 +1511,14 @@
  2d_l_fw_o_20_15_2                   50     0.000     0.000     0.000     0.000
  1d_l_fw_o_15_39                     50     0.000     0.000     0.000     0.000
  1d_l_bw_o_15_39                     48     0.000     0.000     0.000     0.000
- 1d_l_fw_o_8_13                      50     0.000     0.000     0.000     0.000
  1d_l_bw_o_8_13                      48     0.000     0.000     0.000     0.000
- 2d_l_fw_o_12_8_1                    50     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_8_13                      50     0.000     0.000     0.000     0.000
  2d_l_bw_o_12_8_1                    48     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_12_8_1                    50     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_45_337            1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_45_337            1     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_20_15_2           1     0.000     0.000     0.000     0.000
  register_2d_l_fw_o_12_8_1            1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_20_15_2           1     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_12_8_1            1     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_20_15_2           1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_15_39             1     0.000     0.000     0.000     0.000
@@ -1536,7 +1536,7 @@
  Host                                                  6          10          13
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                 731
+ MEMORY| Estimated peak process memory [MiB]                                 728
 
  -------------------------------------------------------------------------------
  ----                             MULTIGRID INFO                            ----
@@ -1664,59 +1664,59 @@
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.012    0.022   19.045   19.045
- qs_energies                          1  2.0    0.003    0.003   18.934   18.934
- scf_env_do_scf                       1  3.0    0.000    0.000   17.706   17.706
- scf_env_do_scf_inner_loop           24  4.0    0.025    0.027   17.706   17.706
- qs_scf_new_mos_kp                   24  5.0    0.001    0.001   10.839   10.938
- do_general_diag_kp                  24  6.0    0.035    0.047   10.838   10.938
- kpoint_density_transform            24  7.0    0.003    0.017    6.454    6.609
- kpoint_density_transform_batch      24  8.0    0.195    0.219    6.450    6.590
- kp_density_contract                 72  9.0    4.719    4.807    4.719    4.807
- qs_ks_update_qs_env                 24  5.0    0.000    0.000    3.379    3.435
- rebuild_ks_matrix                   24  6.0    0.000    0.000    2.879    2.935
- qs_ks_build_kohn_sham_matrix        24  7.0    0.044    0.046    2.879    2.935
- qs_rho_update_rho_low               25  5.0    0.000    0.000    2.666    2.700
- calculate_rho_elec                  50  6.0    0.004    0.004    2.665    2.700
- sum_up_and_integrate                24  8.0    0.001    0.001    2.473    2.506
- integrate_v_rspace                  48  9.0    0.001    0.002    2.472    2.505
- kpoint_operator_prepare             25  7.0    0.038    0.040    2.134    2.253
- grid_collocate_task_list            50  7.0    2.140    2.231    2.140    2.231
- grid_integrate_task_list            48 10.0    2.095    2.193    2.095    2.193
- rskp_capture                        50  8.0    0.872    1.022    2.066    2.147
- mp_allgatherv_dv                    50  9.0    1.194    1.319    1.194    1.319
- kp_density_reduce                  144  9.0    0.000    0.001    0.955    1.132
- mp_sum_root_dv                     144 10.0    0.954    1.131    0.954    1.131
- kpoint_set_mo_occupation            24  7.0    0.745    0.755    0.820    0.884
- transfer_rs2pw                     202  8.0    0.001    0.001    0.567    0.831
- transfer_rs2pw_300                  52  8.9    0.009    0.011    0.557    0.820
- cp_cfm_geeig_local                 624  7.0    0.808    0.820    0.808    0.820
- mp_sendrecv_dv                    1414 10.0    0.553    0.818    0.553    0.818
- self_consistency_check              24  5.0    0.034    0.035    0.649    0.809
- cp_sm_mix                        46704  6.0    0.099    0.193    0.566    0.708
- qs_energies_init_hamiltonians        1  3.0    0.000    0.000    0.636    0.636
- dbcsr_dot_batch                     50  8.0    0.174    0.345    0.593    0.619
- kpoint_operator_evaluate_batch      49  7.0    0.521    0.588    0.521    0.588
- build_core_hamiltonian_matrix        1  4.0    0.002    0.002    0.155    0.549
- mp_max_d                         46708  7.0    0.394    0.546    0.394    0.546
- qs_env_update_s_mstruct              1  4.0    0.000    0.000    0.430    0.545
- calculate_rho_core                   1  5.0    0.000    0.001    0.400    0.528
- evaluate_core_matrix_traces         24  6.0    0.000    0.000    0.499    0.499
- calculate_ptrace_kp                 48  7.0    0.001    0.001    0.499    0.499
- dbcsr_copy                       94381  6.5    0.192    0.386    0.292    0.487
- mp_alltoall_d11v                    98  9.5    0.394    0.483    0.394    0.483
- fft_wrap_pw1pw2                    849  9.8    0.003    0.004    0.400    0.480
- fft3d_ps                           849 11.8    0.104    0.110    0.370    0.451
- fft_wrap_pw1pw2_300                555 10.9    0.010    0.011    0.374    0.451
+ CP2K                                 1  1.0    0.010    0.022   18.772   18.772
+ qs_energies                          1  2.0    0.003    0.003   18.693   18.693
+ scf_env_do_scf                       1  3.0    0.000    0.000   17.494   17.494
+ scf_env_do_scf_inner_loop           24  4.0    0.025    0.027   17.493   17.493
+ qs_scf_new_mos_kp                   24  5.0    0.001    0.001   10.636   10.735
+ do_general_diag_kp                  24  6.0    0.037    0.051   10.635   10.734
+ kpoint_density_transform            24  7.0    0.003    0.017    6.325    6.489
+ kpoint_density_transform_batch      24  8.0    0.195    0.221    6.321    6.470
+ kp_density_contract                 72  9.0    4.712    4.801    4.712    4.801
+ qs_ks_update_qs_env                 24  5.0    0.000    0.000    3.365    3.429
+ rebuild_ks_matrix                   24  6.0    0.000    0.000    2.867    2.930
+ qs_ks_build_kohn_sham_matrix        24  7.0    0.042    0.044    2.867    2.930
+ qs_rho_update_rho_low               25  5.0    0.000    0.000    2.676    2.709
+ calculate_rho_elec                  50  6.0    0.004    0.004    2.676    2.709
+ sum_up_and_integrate                24  8.0    0.001    0.002    2.459    2.489
+ integrate_v_rspace                  48  9.0    0.001    0.002    2.458    2.488
+ grid_collocate_task_list            50  7.0    2.159    2.250    2.159    2.250
+ kpoint_operator_prepare             25  7.0    0.039    0.040    2.116    2.248
+ grid_integrate_task_list            48 10.0    2.089    2.176    2.089    2.176
+ rskp_capture                        50  8.0    0.877    1.017    2.043    2.132
+ mp_allgatherv_dv                    50  9.0    1.167    1.303    1.167    1.303
+ kp_density_reduce                  144  9.0    0.000    0.000    0.902    1.080
+ mp_sum_root_dv                     144 10.0    0.902    1.079    0.902    1.079
+ kpoint_set_mo_occupation            24  7.0    0.741    0.743    0.801    0.891
+ cp_cfm_geeig_local                 624  7.0    0.790    0.806    0.790    0.806
+ self_consistency_check              24  5.0    0.034    0.035    0.641    0.796
+ transfer_rs2pw                     202  8.0    0.001    0.001    0.545    0.796
+ transfer_rs2pw_300                  52  8.9    0.009    0.011    0.535    0.785
+ mp_sendrecv_dv                    1414 10.0    0.532    0.782    0.532    0.782
+ cp_sm_mix                        46704  6.0    0.098    0.187    0.558    0.693
+ dbcsr_dot_batch                     50  8.0    0.174    0.346    0.593    0.619
+ qs_energies_init_hamiltonians        1  3.0    0.000    0.000    0.612    0.612
+ kpoint_operator_evaluate_batch      49  7.0    0.498    0.575    0.498    0.575
+ build_core_hamiltonian_matrix        1  4.0    0.002    0.002    0.151    0.530
+ mp_max_d                         46708  7.0    0.387    0.525    0.387    0.525
+ qs_env_update_s_mstruct              1  4.0    0.000    0.000    0.411    0.524
+ calculate_rho_core                   1  5.0    0.000    0.001    0.382    0.507
+ evaluate_core_matrix_traces         24  6.0    0.000    0.000    0.498    0.499
+ calculate_ptrace_kp                 48  7.0    0.001    0.001    0.498    0.498
+ fft_wrap_pw1pw2                    849  9.8    0.003    0.004    0.401    0.484
+ dbcsr_copy                       94381  6.5    0.193    0.383    0.292    0.483
+ mp_alltoall_d11v                    98  9.5    0.377    0.474    0.377    0.474
+ fft_wrap_pw1pw2_300                555 10.9    0.010    0.010    0.375    0.456
+ fft3d_ps                           849 11.8    0.102    0.104    0.371    0.455
  -------------------------------------------------------------------------------
 
  The number of warnings for this run is : 0
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-05 18:26:30.012
- ***** ** ***  *** **   PROGRAM RAN ON                                 n2lcn0136
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-05 22:04:49.619
+ ***** ** ***  *** **   PROGRAM RAN ON                                 n2lcn0155
  **    ****   ******    PROGRAM RAN BY                                  eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                               3585306
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3209642
   **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
                                            54_Claude/cp2k_magnetic_scf/0324_clos
-                                           ed_shell_moment/FePd_Pd0/cs2
+                                           ed_shell_moment/FePd_Pd0/cs3

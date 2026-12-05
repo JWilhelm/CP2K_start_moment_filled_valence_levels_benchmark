@@ -10,21 +10,21 @@
  DBCSR| Use MPI memory allocation                                              F (U)
  DBCSR| Use RMA algorithm                                                      F (U)
  DBCSR| Use Communication thread                                               T (U)
- DBCSR| Communication thread load                                             87 (D)
+ DBCSR| Communication thread load                                             83 (D)
  DBCSR| MPI: My process id                                                     0
  DBCSR| MPI: Number of processes                                               2
- DBCSR| OMP: Current number of threads                                         1
- DBCSR| OMP: Max number of threads                                             1
+ DBCSR| OMP: Current number of threads                                         2
+ DBCSR| OMP: Max number of threads                                             2
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-05 17:41:49.155
- ***** ** ***  *** **   PROGRAM STARTED ON                              n2login3
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-05 22:05:20.437
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
  **    ****   ******    PROGRAM STARTED BY                              eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                               2838486
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1491994
   **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
-                                           54_Claude/cp2k_magnetic_scf/0324_clos
-                                           ed_shell_moment/regtest/master4b1
+                                           54_Claude/cp2k_magnetic_scf/0326_pr67
+                                           85_v2/regtest
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
  CP2K| source code revision number:                                   4b1c2b1e14
@@ -44,7 +44,7 @@
  CP2K| Data directory path    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
  CP2K|                        k_magnetic_scf/0000_build_closedshell/source_close
  CP2K|                        dshell/data
- CP2K| Input file name                                   ../Pd2_start_moment.inp
+ CP2K| Input file name                                    Pd2Zn_start_moment.inp
 
  GLOBAL| Force Environment number                                              1
  GLOBAL| Basis set file name                                        BASIS_MOLOPT
@@ -52,7 +52,7 @@
  GLOBAL| MM Potential file name                                     MM_POTENTIAL
  GLOBAL| Coordinate file name                                      __STD_INPUT__
  GLOBAL| Method name                                                        CP2K
- GLOBAL| Project name                                           Pd2_start_moment
+ GLOBAL| Project name                                         Pd2Zn_start_moment
  GLOBAL| Run type                                                         ENERGY
  GLOBAL| FFT library                                                     DEFAULT
  GLOBAL| Diagonalization library                                       ScaLAPACK
@@ -67,20 +67,20 @@
  GLOBAL| MPI I/O enabled                                                       T
  GLOBAL| Total number of message passing processes                             2
  GLOBAL| Number of distributed systems (nodes)                                 1
- GLOBAL| Number of threads for this process                                    1
+ GLOBAL| Number of threads for this process                                    2
  GLOBAL| This output is from process                                           0
  GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
  GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal            527669372     527669372     527669372     527669372
- MEMORY| MemFree             201586568     201586568     201586568     201586568
- MEMORY| Buffers               2530360       2530360       2530360       2530360
- MEMORY| Cached              206301208     206301208     206301208     206301208
- MEMORY| Slab                103150628     103150628     103150628     103150628
- MEMORY| SReclaimable         54104464      54104464      54104464      54104464
- MEMORY| MemLikelyFree       457216008     457216008     457216008     457216008
+ MEMORY| MemTotal            527671672     527671672     527671672     527671672
+ MEMORY| MemFree             305053616     305053616     305053616     305053616
+ MEMORY| Buffers               1461732       1461732       1461732       1461732
+ MEMORY| Cached              136825984     136825984     136825984     136825984
+ MEMORY| Slab                 68111040      68111040      68111040      68111040
+ MEMORY| SReclaimable         41489780      41489780      41489780      41489780
+ MEMORY| MemLikelyFree       476556520     476556520     476556520     476556520
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
